@@ -1,32 +1,26 @@
-# Ignore data, weights, caches, secrets, and local artifacts
-.env
-*.env
-.env.local
+# Data, ontologies, checkpoints and caches stay local.
 data/
-runs/
+db/
 cache/
-artifacts/checkpoints/
-artifacts/runs/
-artifacts/models/
-*.jsonl
-*.pt
-*.pth
-*.bin
-*.safetensors
-*.npy
-*.npz
+models/
+runs/
+.hf_cache/
+.tmp/
 *.sqlite
-*.db
+*.npy
 *.pkl
-*.tgz
-*.zip
+*.pt
+*.safetensors
+
+# Python and editors.
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
-node_modules/
+.venv/
 .DS_Store
-EXPERIMENT_LOG.md
-ARCHIVE.md
-RESEARCH_STRATEGY.md
-PAPER_VENUE_STRATEGY.md
+
+# Secrets and notes.
+.env*
+*.md
+!README.md

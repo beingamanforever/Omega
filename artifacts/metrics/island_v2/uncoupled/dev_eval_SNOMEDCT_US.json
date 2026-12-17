@@ -1,0 +1,51 @@
+{
+  "n": 1098,
+  "acc@1": 0.5646630236794171,
+  "acc@1_ci95": [
+    0.5364,
+    0.5938
+  ],
+  "recall@5": 0.7777777777777778,
+  "recall@7": 0.7996357012750456,
+  "recall@10": 0.8260473588342441,
+  "recall@32": 0.8570127504553734,
+  "recall@64": 0.8652094717668488,
+  "unseen_n": 508,
+  "unseen_acc@1": 0.47834645669291337,
+  "unseen_recall@64": 0.8228346456692913,
+  "rare_n": 533,
+  "rare_acc@1": 0.6472795497185742,
+  "rare_recall@64": 0.9080675422138836,
+  "common_n": 57,
+  "common_acc@1": 0.5614035087719298,
+  "common_recall@64": 0.8421052631578947,
+  "precision_at_coverage": {
+    "100%": 0.5647,
+    "90%": 0.6123,
+    "80%": 0.6606,
+    "60%": 0.7511,
+    "50%": 0.8015,
+    "45%": 0.8198
+  },
+  "aurc": 0.2077,
+  "saps_conformal": {
+    "q90": 1000000.0,
+    "cov90_emp": 0.826,
+    "avg_size90": 10.0,
+    "q95": 1000000.0,
+    "cov95_emp": 0.826,
+    "avg_size95": 10.0,
+    "lam": 0.15
+  },
+  "error_autopsy": {
+    "correct": 620,
+    "selection_error": 330,
+    "wrong_semantic_tag": 175,
+    "retrieval_miss": 148,
+    "sibling_confusion": 20,
+    "wrong_specificity_parent_child": 68,
+    "same_semantic_tag_other": 67
+  },
+  "diag_acc@1": 0.6519480519480519,
+  "diag_n": 385
+}

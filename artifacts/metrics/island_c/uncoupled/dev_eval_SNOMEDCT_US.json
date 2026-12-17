@@ -1,0 +1,41 @@
+{
+  "n": 1098,
+  "acc@1": 0.581056466302368,
+  "acc@1_ci95": [
+    0.552,
+    0.6129
+  ],
+  "recall@5": 0.7786885245901639,
+  "recall@10": 0.819672131147541,
+  "recall@32": 0.8533697632058288,
+  "recall@64": 0.860655737704918,
+  "unseen_n": 508,
+  "unseen_acc@1": 0.484251968503937,
+  "unseen_recall@64": 0.8169291338582677,
+  "rare_n": 533,
+  "rare_acc@1": 0.6679174484052532,
+  "rare_recall@64": 0.900562851782364,
+  "common_n": 57,
+  "common_acc@1": 0.631578947368421,
+  "common_recall@64": 0.8771929824561403,
+  "precision_at_coverage": {
+    "100%": 0.5811,
+    "90%": 0.6336,
+    "80%": 0.6822,
+    "60%": 0.7648,
+    "50%": 0.8215,
+    "45%": 0.8441
+  },
+  "aurc": 0.1903,
+  "error_autopsy": {
+    "correct": 638,
+    "selection_error": 307,
+    "wrong_semantic_tag": 157,
+    "retrieval_miss": 153,
+    "sibling_confusion": 23,
+    "same_semantic_tag_other": 62,
+    "wrong_specificity_parent_child": 65
+  },
+  "diag_acc@1": 0.6779220779220779,
+  "diag_n": 385
+}

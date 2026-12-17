@@ -1,0 +1,18 @@
+{
+  "icd_sqlite": {
+    "concepts": 98617,
+    "supplied": 98182,
+    "aliases": 159646,
+    "unspec_parents": 9338
+  },
+  "snomed_sqlite": {
+    "concepts": 382124,
+    "aliases": 628253,
+    "isa_edges": 650757,
+    "nlm_map": 326970
+  },
+  "track_a_icd_cov": 1.0,
+  "track_a_snomed_cov": 1.0,
+  "track_a_snomed_rf2_parent_cov": 0.9971389645776567,
+  "track_a_snomed_nlm_map_cov": 0.402724795640327
+}

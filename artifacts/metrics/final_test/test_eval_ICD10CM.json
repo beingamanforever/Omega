@@ -1,0 +1,46 @@
+{
+  "n": 368,
+  "acc@1": 0.7445652173913043,
+  "acc@1_ci95": [
+    0.6927,
+    0.7902
+  ],
+  "recall@5": 0.8831521739130435,
+  "recall@7": 0.8994565217391305,
+  "recall@10": 0.9103260869565217,
+  "recall@32": 0.9266304347826086,
+  "recall@64": 0.9320652173913043,
+  "unseen_n": 88,
+  "unseen_acc@1": 0.6590909090909091,
+  "unseen_recall@64": 0.8863636363636364,
+  "rare_n": 179,
+  "rare_acc@1": 0.7821229050279329,
+  "rare_recall@64": 0.9608938547486033,
+  "common_n": 101,
+  "common_acc@1": 0.7524752475247525,
+  "common_recall@64": 0.9207920792079208,
+  "precision_at_coverage": {
+    "100%": 0.7446,
+    "90%": 0.7976,
+    "80%": 0.8333,
+    "60%": 0.8959,
+    "50%": 0.913,
+    "45%": 0.9337
+  },
+  "aurc": 0.0912,
+  "saps_conformal": {
+    "cov90_emp": 0.9103,
+    "avg_size90": 8.06,
+    "cov95_emp": 0.9103,
+    "avg_size95": 10.0
+  },
+  "error_autopsy": {
+    "selection_error": 69,
+    "sibling_confusion": 9,
+    "diff_3char_category": 39,
+    "correct": 274,
+    "retrieval_miss": 25,
+    "same_3char_category": 17,
+    "wrong_specificity_parent_child": 4
+  }
+}

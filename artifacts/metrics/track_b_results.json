@@ -1,0 +1,290 @@
+{
+  "ncbi-disease": {
+    "n": 960,
+    "lenient_acc1": 92.08,
+    "lenient_acc5": 95.94,
+    "strict_acc1": 92.08,
+    "strict_acc5": 96.77,
+    "n0_zs": {
+      "n": 960,
+      "lenient_acc1": 92.08,
+      "lenient_acc5": 95.94,
+      "strict_acc1": 92.08,
+      "strict_acc5": 96.77
+    },
+    "weights": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dev_best": {
+      "n": 787,
+      "lenient_acc1": 99.87,
+      "lenient_acc5": 99.87,
+      "strict_acc1": 99.87,
+      "strict_acc5": 99.87
+    },
+    "seconds": 7.3
+  },
+  "bc5cdr-disease": {
+    "n": 4287,
+    "lenient_acc1": 93.56,
+    "lenient_acc5": 97.2,
+    "strict_acc1": 93.56,
+    "strict_acc5": 97.2,
+    "n0_zs": {
+      "n": 4287,
+      "lenient_acc1": 93.45,
+      "lenient_acc5": 95.87,
+      "strict_acc1": 93.45,
+      "strict_acc5": 97.22
+    },
+    "weights": [
+      0.0,
+      0.0,
+      0.3,
+      0.0,
+      0.35,
+      0.0
+    ],
+    "dev_best": {
+      "n": 4178,
+      "lenient_acc1": 99.55,
+      "lenient_acc5": 99.98,
+      "strict_acc1": 99.55,
+      "strict_acc5": 99.98
+    },
+    "seconds": 13.0
+  },
+  "bc5cdr-chemical": {
+    "n": 5015,
+    "lenient_acc1": 96.59,
+    "lenient_acc5": 98.09,
+    "strict_acc1": 96.59,
+    "strict_acc5": 98.17,
+    "n0_zs": {
+      "n": 5015,
+      "lenient_acc1": 96.59,
+      "lenient_acc5": 98.09,
+      "strict_acc1": 96.59,
+      "strict_acc5": 98.17
+    },
+    "weights": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dev_best": {
+      "n": 5029,
+      "lenient_acc1": 100.0,
+      "lenient_acc5": 100.0,
+      "strict_acc1": 100.0,
+      "strict_acc5": 100.0
+    },
+    "seconds": 19.2
+  },
+  "cometa-stratified_general": {
+    "n": 4350,
+    "lenient_acc1": 92.78,
+    "lenient_acc5": 97.17,
+    "strict_acc1": 89.63,
+    "strict_acc5": 97.17,
+    "n0_zs": {
+      "n": 4350,
+      "lenient_acc1": 68.32,
+      "lenient_acc5": 77.77,
+      "strict_acc1": 65.54,
+      "strict_acc5": 80.67
+    },
+    "weights": [
+      0.4,
+      1.0,
+      0.0,
+      0.15,
+      0.15,
+      0.8
+    ],
+    "dev_best": {
+      "n": 2176,
+      "lenient_acc1": 86.99,
+      "lenient_acc5": 92.19,
+      "strict_acc1": 83.64,
+      "strict_acc5": 92.19
+    },
+    "seconds": 61.0
+  },
+  "cometa-stratified_specific": {
+    "n": 4369,
+    "lenient_acc1": 89.24,
+    "lenient_acc5": 95.7,
+    "strict_acc1": 86.27,
+    "strict_acc5": 95.61,
+    "n0_zs": {
+      "n": 4369,
+      "lenient_acc1": 64.41,
+      "lenient_acc5": 74.04,
+      "strict_acc1": 61.68,
+      "strict_acc5": 77.11
+    },
+    "weights": [
+      0.4,
+      1.0,
+      0.0,
+      0.3,
+      0.0,
+      0.8
+    ],
+    "dev_best": {
+      "n": 2205,
+      "lenient_acc1": 80.23,
+      "lenient_acc5": 88.75,
+      "strict_acc1": 77.73,
+      "strict_acc5": 88.71
+    },
+    "seconds": 55.5
+  },
+  "cometa-zeroshot_general": {
+    "n": 3995,
+    "lenient_acc1": 70.49,
+    "lenient_acc5": 83.8,
+    "strict_acc1": 68.09,
+    "strict_acc5": 83.58,
+    "n0_zs": {
+      "n": 3995,
+      "lenient_acc1": 69.31,
+      "lenient_acc5": 78.3,
+      "strict_acc1": 66.68,
+      "strict_acc5": 81.6
+    },
+    "weights": [
+      1.0,
+      1.0,
+      0.0,
+      0.15,
+      0.35,
+      0.0
+    ],
+    "dev_best": {
+      "n": 1958,
+      "lenient_acc1": 70.33,
+      "lenient_acc5": 82.58,
+      "strict_acc1": 67.16,
+      "strict_acc5": 82.43
+    },
+    "seconds": 21.4
+  },
+  "askapatient-10fold": {
+    "n_folds": 10,
+    "strict_acc1_mean": 89.61,
+    "strict_acc1_std": 1.22,
+    "n0_zs_mean": 72.29,
+    "folds": [
+      88.58,
+      89.39,
+      88.8,
+      89.84,
+      90.99,
+      89.38,
+      88.34,
+      92.26,
+      88.22,
+      90.3
+    ]
+  },
+  "cdc-icd-index-grouped": {
+    "n": 7784,
+    "lenient_acc1": 73.0,
+    "lenient_acc5": 87.69,
+    "strict_acc1": 72.98,
+    "strict_acc5": 87.69,
+    "n0_zs": {
+      "n": 7784,
+      "lenient_acc1": 61.11,
+      "lenient_acc5": 74.97,
+      "strict_acc1": 61.1,
+      "strict_acc5": 76.13
+    },
+    "weights": [
+      0.0,
+      1.5,
+      0.0,
+      0.0,
+      0.15,
+      0.25
+    ],
+    "dev_best": {
+      "n": 4602,
+      "lenient_acc1": 72.06,
+      "lenient_acc5": 88.07,
+      "strict_acc1": 72.06,
+      "strict_acc5": 88.07
+    },
+    "seconds": 68.9
+  },
+  "cdc-icd-index-unseen_code": {
+    "n": 9786,
+    "lenient_acc1": 69.33,
+    "lenient_acc5": 85.47,
+    "strict_acc1": 69.33,
+    "strict_acc5": 85.47,
+    "n0_zs": {
+      "n": 9786,
+      "lenient_acc1": 61.75,
+      "lenient_acc5": 75.79,
+      "strict_acc1": 61.75,
+      "strict_acc5": 76.93
+    },
+    "weights": [
+      0.0,
+      1.5,
+      0.6,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dev_best": {
+      "n": 2714,
+      "lenient_acc1": 65.77,
+      "lenient_acc5": 83.46,
+      "strict_acc1": 65.77,
+      "strict_acc5": 83.46
+    },
+    "seconds": 43.8
+  },
+  "medmentions-st21pv": {
+    "n": 40157,
+    "lenient_acc1": 26.87,
+    "lenient_acc5": 29.83,
+    "strict_acc1": 24.07,
+    "strict_acc5": 29.69,
+    "n0_zs": {
+      "n": 40157,
+      "lenient_acc1": 24.41,
+      "lenient_acc5": 26.58,
+      "strict_acc1": 21.81,
+      "strict_acc5": 26.96
+    },
+    "weights": [
+      0.0,
+      1.5,
+      0.0,
+      0.3,
+      0.35,
+      0.5
+    ],
+    "dev_best": {
+      "n": 40884,
+      "lenient_acc1": 26.17,
+      "lenient_acc5": 28.99,
+      "strict_acc1": 23.32,
+      "strict_acc5": 28.82
+    },
+    "seconds": 1078.1
+  }
+}

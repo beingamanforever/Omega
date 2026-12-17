@@ -1,0 +1,14 @@
+{
+  "split": "test",
+  "icd_n": 368,
+  "icd_acc1": 0.7446,
+  "icd_unseen_acc1": 0.6591,
+  "snomed_n": 1110,
+  "snomed_all_acc1": 0.6063,
+  "snomed_diag_acc1": 0.706,
+  "snomed_unseen_acc1": 0.4911,
+  "micro_headline": 0.6407,
+  "macro_headline": 0.6754,
+  "shared_span_n": 336,
+  "both_correct": 0.6042
+}

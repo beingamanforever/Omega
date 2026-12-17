@@ -2,7 +2,6 @@
 import collections
 import csv
 import io
-import json
 import os
 import pickle
 from pathlib import Path
@@ -336,6 +335,8 @@ def map_single(mention: str, context: str, system: str, top_k: int = 10, mode: s
             lambda_div=0.25,
         )
         prob_map = dict(zip(ranked_codes, probs.tolist()))
+        # The billable policy may swap a header for its child; the child inherits the header's confidence.
+        prob_map[ranked[0]] = max(prob_map.get(ranked[0], 0.0), prob_map[ranked_codes[0]])
         pairs = [(c, prob_map.get(c, top_conf)) for c in ranked]
 
     results = []
@@ -403,18 +404,6 @@ def home():
 @app.get("/api/health")
 def health():
     return {"status": "ok", "cuda": torch.cuda.is_available(), "loaded_systems": list(_ENGINE.keys())}
-
-
-@app.get("/api/benchmarks")
-def benchmarks():
-    for p in (
-        ROOT / "artifacts" / "metrics" / "all_benchmarks.json",
-        NVME / "runs" / "final_test" / "all_benchmarks.json",
-        ROOT / "artifacts" / "metrics" / "n0_baseline.json",
-    ):
-        if p.exists():
-            return json.loads(p.read_text())
-    return {}
 
 
 @app.post("/api/map")

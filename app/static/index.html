@@ -1,352 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omega</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Cpath d='M7.5 24.5h5.1v-2.2a8 8 0 1 1 6.8 0v2.2h5.1' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
+  :root {
+    --bg: #ffffff; --ink: #0b0d12; --text: #22252b; --muted: #6b7079; --faint: #a3a8b0;
+    --line: #ececee; --hover: #f7f7f8; --sel: #f3f4f5; --accent: #0f766e; --ok: #16a34a; --warn: #d97706;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0d10; --ink: #f4f4f5; --text: #e3e4e7; --muted: #9a9ea6; --faint: #5f636b;
+      --line: #1d1f24; --hover: #141519; --sel: #17191d; --accent: #2dd4bf;
+    }
+  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #ffffff;
-    color: #222222;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  nav.topbar {
-    background: #1b74bc;
-    height: 44px;
-    padding: 0 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  nav.topbar a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    opacity: 0.95;
-  }
-  nav.topbar a:hover { opacity: 1; text-decoration: underline; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-  main {
-    max-width: 720px;
-    margin: 34px auto 64px;
-    padding: 0 20px;
-  }
-  h1.title {
-    margin: 0 0 18px;
-    text-align: center;
-    font-size: 42px;
-    font-weight: 400;
-    font-style: italic;
-    letter-spacing: -0.02em;
-    color: #111827;
-  }
-  .intro {
-    margin: 0 0 14px;
-    color: #2d3748;
-  }
-  .examples-label {
-    margin: 0 0 6px;
-    color: #2d3748;
-  }
-  ul.examples {
-    margin: 0 0 28px;
-    padding-left: 24px;
-  }
-  ul.examples li { margin: 4px 0; }
-  a.ex-link {
-    color: #1b74bc;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  a.ex-link:hover { text-decoration: underline; }
-  .ex-note { color: #6b7280; font-size: 13px; margin-left: 4px; }
+  nav { display: flex; justify-content: flex-end; gap: 22px; padding: 20px 28px; font-size: 13.5px; }
+  nav a, nav button { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav button:hover { color: var(--ink); }
 
-  .search-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 24px;
-  }
-  .vocab-switch {
-    display: inline-flex;
-    gap: 18px;
-    margin-bottom: 12px;
-    font-size: 13.5px;
-  }
-  .vocab-tab {
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 4px 2px;
-    color: #6b7280;
-    cursor: pointer;
-    font-size: 13.5px;
-    font-weight: 500;
-  }
-  .vocab-tab.active {
-    color: #1b74bc;
-    border-bottom-color: #1b74bc;
-    font-weight: 600;
-  }
-  .input-wrap {
-    width: 100%;
-    max-width: 440px;
-  }
-  input[type="text"].query-box {
-    width: 100%;
-    height: 40px;
-    padding: 8px 13px;
-    font-size: 15px;
-    color: #111827;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  input[type="text"].query-box:focus {
-    border-color: #1b74bc;
-    box-shadow: 0 0 0 3px rgba(27, 116, 188, 0.14);
-  }
-  .ctx-toggle {
-    margin-top: 7px;
-    font-size: 12.5px;
-    color: #6b7280;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-  }
-  .ctx-toggle:hover { color: #1b74bc; text-decoration: underline; }
-  .ctx-wrap {
-    display: none;
-    width: 100%;
-    max-width: 440px;
-    margin-top: 8px;
-  }
-  .ctx-wrap.open { display: block; }
-  input[type="text"].ctx-box {
-    width: 100%;
-    height: 34px;
-    padding: 6px 11px;
-    font-size: 13px;
-    color: #374151;
-    background: #f9fafb;
-    border: 1px solid #d1d5db;
-    border-radius: 4px;
-    outline: none;
-  }
-  input[type="text"].ctx-box:focus {
-    border-color: #1b74bc;
-    background: #ffffff;
-  }
+  main { max-width: 680px; margin: 0 auto; padding: 9vh 20px 80px; }
 
-  table.results-tbl {
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 2px solid #1b74bc;
-    font-size: 14.5px;
+  .brand { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .brand svg { width: 38px; height: 38px; }
+  .brand h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .tagline { margin: 10px 0 34px; text-align: center; color: var(--muted); font-size: 15px; }
+
+  .search { position: relative; }
+  .search svg { position: absolute; left: 17px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+  #q {
+    width: 100%; height: 54px; padding: 0 48px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: 17px var(--sans); outline: none;
+    box-shadow: 0 1px 2px rgba(16, 18, 24, 0.04), 0 4px 16px rgba(16, 18, 24, 0.04);
+    transition: border-color .15s, box-shadow .15s;
   }
-  table.results-tbl th {
-    text-align: left;
-    padding: 12px 14px;
-    font-weight: 600;
-    color: #111827;
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
+  #q::placeholder { color: var(--faint); }
+  #q:focus { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent), 0 4px 16px rgba(16, 18, 24, 0.05); }
+  #clear { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 6px; color: var(--faint); display: none; font-size: 18px; line-height: 24px; }
+  #clear:hover { color: var(--ink); background: var(--hover); }
+  body:not(.home) #clear { display: block; }
+
+  .controls { display: flex; align-items: center; justify-content: space-between; margin: 14px 2px 0; font-size: 13.5px; }
+  .seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--hover); }
+  .seg button { padding: 4px 12px; border-radius: 7px; color: var(--muted); font-weight: 500; }
+  .seg button.on { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(16, 18, 24, 0.08); }
+  #ctxBtn { color: var(--muted); }
+  #ctxBtn:hover { color: var(--ink); }
+
+  #ctx {
+    display: none; width: 100%; margin-top: 12px; padding: 11px 14px; min-height: 64px; resize: vertical;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--hover); color: var(--text);
+    font: 14px/1.5 var(--sans); outline: none;
   }
-  table.results-tbl td {
-    padding: 11px 14px;
-    border-bottom: 1px solid #edf2f7;
-    color: #1f2937;
-    vertical-align: middle;
+  #ctx:focus { background: var(--bg); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  body.ctx #ctx { display: block; }
+
+  .examples { margin-top: 38px; }
+  .examples h2 { margin: 0 0 8px 14px; font-size: 12px; font-weight: 500; color: var(--faint); letter-spacing: .02em; }
+  .examples button { display: flex; justify-content: space-between; width: 100%; padding: 9px 14px; border-radius: 10px; text-align: left; }
+  .examples button:hover { background: var(--hover); }
+  .examples span { color: var(--faint); font-size: 13.5px; }
+  body:not(.home) .examples { display: none; }
+  body.home .out { display: none; }
+
+  .reading { min-height: 22px; margin: 26px 14px 8px; font-size: 13.5px; color: var(--muted); }
+  .reading b { color: var(--ink); font-weight: 500; }
+
+  #results { list-style: none; margin: 0; padding: 0; transition: opacity .15s; }
+  #results.loading { opacity: .45; }
+  .row { display: grid; grid-template-columns: var(--code-w, 76px) 1fr auto; gap: 14px; align-items: baseline; padding: 11px 14px; border-radius: 12px; cursor: default; }
+  .snomed .row { --code-w: 134px; }
+  .row:hover { background: var(--hover); }
+  .row.sel { background: var(--sel); }
+  .code { font: 500 14px var(--mono); color: var(--ink); cursor: copy; }
+  .name { color: var(--text); }
+  .row:first-child .name { color: var(--ink); font-weight: 500; }
+  .tag { margin-left: 6px; color: var(--faint); font-size: 13px; }
+  .detail { display: none; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .row.sel .detail { display: block; }
+  .detail div { margin-top: 2px; }
+  .detail .mono { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  .side { display: flex; align-items: center; gap: 10px; font-size: 12.5px; white-space: nowrap; }
+  .status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .status.review::before { background: var(--warn); }
+  .copy { width: 26px; height: 26px; border-radius: 7px; color: var(--faint); display: grid; place-items: center; opacity: 0; }
+  .row:hover .copy, .row.sel .copy { opacity: 1; }
+  .copy:hover { color: var(--ink); background: var(--bg); }
+  .copy svg { width: 15px; height: 15px; }
+  .empty { padding: 24px 14px; color: var(--muted); }
+
+  .hint { margin: 22px 14px 0; font-size: 12px; color: var(--faint); }
+  kbd { font: 11px var(--mono); padding: 1px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; color: var(--muted); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px); opacity: 0;
+    padding: 8px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 13px;
+    transition: opacity .2s, transform .2s; pointer-events: none;
   }
-  table.results-tbl tbody tr:hover td {
-    background: #f8fafc;
-  }
-  .col-rank { width: 80px; color: #4b5563; }
-  .col-code { width: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; }
-  .code-link {
-    color: #1b74bc;
-    text-decoration: none;
-    cursor: pointer;
-    position: relative;
-  }
-  .code-link:hover { text-decoration: underline; }
-  .copied-tip {
-    margin-left: 6px;
-    font-size: 11px;
-    color: #059669;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-  .sem-tag {
-    color: #6b7280;
-    font-size: 12.5px;
-    margin-left: 6px;
-  }
-  .empty-state {
-    text-align: center;
-    padding: 28px 12px;
-    color: #9ca3af;
-    font-size: 14px;
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 560px) {
+    main { padding-top: 4vh; }
+    .snomed .row { --code-w: 112px; }
+    .row { gap: 10px; }
   }
 </style>
 </head>
-<body>
-<nav class="topbar">
-  <a href="/" onclick="resetHome(event)">Home</a>
-  <a href="https://github.com/beingamanforever/Omega" target="_blank" rel="noopener noreferrer">GitHub</a>
+<body class="home">
+<nav>
+  <button id="batchBtn" title="CSV with a clinical_entity column, optional chunk_text">Upload CSV</button>
+  <a href="https://github.com/beingamanforever/Omega" target="_blank" rel="noopener">GitHub</a>
+  <input id="batchFile" type="file" accept=".csv" hidden>
 </nav>
 
 <main>
-  <h1 class="title">Omega</h1>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="var(--ink)"/>
+      <path d="M7.5 24.5h5.1v-2.2a8 8 0 1 1 6.8 0v2.2h5.1" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Omega</h1>
+  </div>
+  <p class="tagline">Clinical language to ICD-10-CM and SNOMED CT codes.</p>
 
-  <p class="intro">
-    <b>Omega</b> is a clinical entity normalization system that links clinical mentions to standardized <b>ICD-10-CM</b> and <b>SNOMED CT</b> concepts in real time. The table below displays the top predictions.
-  </p>
-  <p class="examples-label">Example:</p>
-  <ul class="examples">
-    <li><a class="ex-link" onclick="runExample('chronickidney dis stg 3', '')">chronickidney dis stg 3</a></li>
-    <li><a class="ex-link" onclick="runExample('DM2 w/ hyperglycemia', '')">DM2 w/ hyperglycemia</a></li>
-    <li><a class="ex-link" onclick="runExample('left distal radius fx', '')">left distal radius fx</a></li>
-    <li><a class="ex-link" onclick="runExample('MS', 'Brain MRI shows periventricular demyelinating plaques consistent with MS.')">MS</a> <span class="ex-note">(with clinical note context)</span></li>
-  </ul>
-
-  <div class="search-area">
-    <div class="vocab-switch" role="tablist">
-      <button id="tab-ICD10CM" class="vocab-tab active" onclick="setVocab('ICD10CM')">ICD-10-CM</button>
-      <button id="tab-SNOMEDCT_US" class="vocab-tab" onclick="setVocab('SNOMEDCT_US')">SNOMED CT</button>
-    </div>
-
-    <div class="input-wrap">
-      <input id="mention" class="query-box" type="text" placeholder="Type a clinical term..." value="chronickidney dis stg 3" autocomplete="off">
-    </div>
-
-    <button id="ctxToggle" class="ctx-toggle" type="button" onclick="toggleContext()">+ Add clinical context</button>
-    <div id="ctxWrap" class="ctx-wrap">
-      <input id="context" class="ctx-box" type="text" placeholder="Optional clinical note sentence for disambiguation..." value="">
-    </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="Search a diagnosis, finding or abbreviation" autocomplete="off" spellcheck="false" autofocus aria-label="Clinical term">
+    <button id="clear" aria-label="Clear">&times;</button>
   </div>
 
-  <table class="results-tbl" aria-label="Normalized clinical code predictions">
-    <thead>
-      <tr>
-        <th class="col-rank">Rank</th>
-        <th>Name</th>
-        <th class="col-code">Code</th>
-      </tr>
-    </thead>
-    <tbody id="resultsBody">
-      <tr><td colspan="3" class="empty-state">Loading predictions...</td></tr>
-    </tbody>
-  </table>
+  <div class="controls">
+    <div class="seg" role="tablist">
+      <button class="on" data-v="ICD10CM" role="tab">ICD-10-CM</button>
+      <button data-v="SNOMEDCT_US" role="tab">SNOMED CT</button>
+    </div>
+    <button id="ctxBtn">Add note context</button>
+  </div>
+  <textarea id="ctx" placeholder="Paste the sentence from the note. Omega uses it to resolve abbreviations like MS or RA."></textarea>
+
+  <section class="examples">
+    <h2>Try</h2>
+    <div id="examples"></div>
+  </section>
+
+  <section class="out">
+    <p class="reading" id="reading"></p>
+    <ol id="results"></ol>
+    <p class="hint"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move &nbsp;&middot;&nbsp; <kbd>&crarr;</kbd> to copy code &nbsp;&middot;&nbsp; <kbd>/</kbd> to search</p>
+  </section>
 </main>
+<div id="toast" role="status"></div>
 
 <script>
-let currentVocab = 'ICD10CM';
-let activeCtrl = null;
-let debounceTimer = null;
+const $ = (s) => document.querySelector(s);
+const q = $('#q'), ctx = $('#ctx'), list = $('#results');
+const EXAMPLES = [
+  ['chronickidney dis stg 3', '', 'misspelled shorthand'],
+  ['DM2 w/ hyperglycemia', '', 'abbreviation'],
+  ['left distal radius fx', '', 'laterality'],
+  ['MS', 'Brain MRI shows periventricular demyelinating plaques consistent with MS.', 'resolved from note'],
+  ['bad tummy', '', 'patient language'],
+];
+const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 
-function esc(s) {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let vocab = 'ICD10CM', items = [], sel = 0, timer = null, ctrl = null;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => s.toLowerCase().replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim();
+
+$('#examples').innerHTML = EXAMPLES.map(([m, c, hint], i) =>
+  `<button data-i="${i}"><b style="font-weight:400">${esc(m)}</b><span>${esc(hint)}</span></button>`).join('');
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 1400);
 }
 
-function resetHome(e) {
-  if (e) e.preventDefault();
-  setVocab('ICD10CM');
-  document.getElementById('mention').value = 'chronickidney dis stg 3';
-  document.getElementById('context').value = '';
-  document.getElementById('ctxWrap').classList.remove('open');
-  document.getElementById('ctxToggle').textContent = '+ Add clinical context';
-  runMap();
+function copy(code) {
+  navigator.clipboard?.writeText(code);
+  toast(`Copied ${code}`);
 }
 
-function toggleContext(forceOpen) {
-  const wrap = document.getElementById('ctxWrap');
-  const btn = document.getElementById('ctxToggle');
-  const open = forceOpen !== undefined ? forceOpen : !wrap.classList.contains('open');
-  wrap.classList.toggle('open', open);
-  btn.textContent = open ? '− Hide clinical context' : '+ Add clinical context';
+function detail(c) {
+  const lines = [];
+  if (c.ontology_path?.length) lines.push(esc(c.ontology_path.slice(-2).join(' › ')));
+  // Comma-separated entries are ICD index paths and non-ASCII ones are translations, not synonyms a coder would read.
+  const syn = (c.synonyms || []).filter((s) => /^[ -~]+$/.test(s) && !s.includes(',') && norm(s) !== norm(c.preferred_name)).slice(0, 3);
+  if (syn.length) lines.push('Also ' + syn.map(esc).join(' · '));
+  const xw = [...new Set(c.nlm_icd10_crosswalk || [])];
+  if (vocab === 'SNOMEDCT_US' && xw.length) lines.push(`ICD-10-CM <span class="mono">${xw.map(esc).join(', ')}</span>`);
+  return lines.map((l) => `<div>${l}</div>`).join('');
 }
 
-function setVocab(v) {
-  currentVocab = v;
-  document.getElementById('tab-ICD10CM').classList.toggle('active', v === 'ICD10CM');
-  document.getElementById('tab-SNOMEDCT_US').classList.toggle('active', v === 'SNOMEDCT_US');
-  runMap();
-}
-
-function runExample(mention, ctx) {
-  document.getElementById('mention').value = mention;
-  document.getElementById('context').value = ctx || '';
-  toggleContext(Boolean(ctx));
-  runMap();
-}
-
-function scheduleMap() {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(runMap, 180);
-}
-
-function copyCode(el, code) {
-  navigator.clipboard?.writeText(code).catch(() => {});
-  const old = el.parentElement.querySelector('.copied-tip');
-  if (old) old.remove();
-  const tip = document.createElement('span');
-  tip.className = 'copied-tip';
-  tip.textContent = 'copied';
-  el.parentElement.appendChild(tip);
-  setTimeout(() => tip.remove(), 1100);
-}
-
-async function runMap() {
-  const mention = document.getElementById('mention').value.trim();
-  const context = document.getElementById('context').value.trim();
-  const tbody = document.getElementById('resultsBody');
-  if (!mention) {
-    tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Type a clinical mention above to see matching concepts.</td></tr>';
+function render(block) {
+  list.className = vocab === 'SNOMEDCT_US' ? 'snomed' : '';
+  if (!items.length) {
+    list.innerHTML = '<li class="empty">No match. Try rephrasing, or add note context.</li>';
     return;
   }
-  if (activeCtrl) activeCtrl.abort();
-  activeCtrl = new AbortController();
+  list.innerHTML = items.map((c, i) => {
+    const tag = vocab === 'SNOMEDCT_US' && c.semantic_tag ? `<span class="tag">${esc(c.semantic_tag)}</span>` : '';
+    const bill = vocab === 'ICD10CM' && !c.is_billable ? '<span class="tag">non-billable</span>' : '';
+    const status = i === 0
+      ? (block.abstain_review ? '<span class="status review" title="Low certainty, check the alternatives">Review</span>' : '<span class="status">Best match</span>')
+      : '';
+    return `<li class="row${i === sel ? ' sel' : ''}" data-i="${i}">
+      <span class="code" title="Copy code">${esc(c.code)}</span>
+      <div><div class="name">${esc(c.preferred_name)}${tag}${bill}</div><div class="detail">${detail(c)}</div></div>
+      <div class="side">${status}<button class="copy" aria-label="Copy ${esc(c.code)}">${COPY_ICON}</button></div>
+    </li>`;
+  }).join('');
+}
+
+function select(i) {
+  if (!items.length) return;
+  sel = (i + items.length) % items.length;
+  list.querySelectorAll('.row').forEach((r, j) => r.classList.toggle('sel', j === sel));
+}
+
+async function search() {
+  const mention = q.value.trim();
+  document.body.classList.toggle('home', !mention);
+  if (!mention) return;
+  ctrl?.abort();
+  const mine = ctrl = new AbortController();
+  list.classList.add('loading');
   try {
     const res = await fetch('/api/map', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mention, context, vocabulary: currentVocab, top_k: 10, mode: 'fast' }),
-      signal: activeCtrl.signal
+      body: JSON.stringify({ mention, context: ctx.value.trim(), vocabulary: vocab, top_k: 8, mode: 'fast' }),
+      signal: mine.signal,
     });
-    const data = await res.json();
-    const cands = (data.results && data.results[currentVocab] && data.results[currentVocab].candidates) || [];
-    if (!cands.length) {
-      tbody.innerHTML = '<tr><td colspan="3" class="empty-state">No matching concepts found.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = cands.map(c => {
-      const tagTxt = (currentVocab === 'SNOMEDCT_US' && c.semantic_tag)
-        ? `<span class="sem-tag">(${esc(c.semantic_tag)})</span>`
-        : '';
-      return `<tr>
-        <td class="col-rank">${c.rank}</td>
-        <td>${esc(c.preferred_name)}${tagTxt}</td>
-        <td class="col-code"><a class="code-link" title="Click to copy code" onclick="copyCode(this, '${esc(c.code)}')">${esc(c.code)}</a></td>
-      </tr>`;
-    }).join('');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const block = (await res.json()).results[vocab];
+    const reading = block.mention_views?.canon || '';
+    $('#reading').innerHTML = reading && norm(reading) !== norm(mention) ? `Reading as <b>${esc(norm(reading))}</b>` : '';
+    items = block.candidates || [];
+    sel = 0;
+    render(block);
   } catch (err) {
-    if (err.name !== 'AbortError') console.error(err);
+    if (err.name === 'AbortError') return;
+    items = [];
+    $('#reading').textContent = '';
+    list.innerHTML = '<li class="empty">Omega is not reachable right now.</li>';
+  } finally {
+    if (ctrl === mine) list.classList.remove('loading');
   }
 }
 
-document.getElementById('mention').addEventListener('input', scheduleMap);
-document.getElementById('context').addEventListener('input', scheduleMap);
-window.onload = runMap;
+const schedule = () => { clearTimeout(timer); timer = setTimeout(search, 160); };
+q.addEventListener('input', schedule);
+ctx.addEventListener('input', schedule);
+
+$('#clear').onclick = () => { q.value = ''; search(); q.focus(); };
+$('#ctxBtn').onclick = () => {
+  const open = document.body.classList.toggle('ctx');
+  $('#ctxBtn').textContent = open ? 'Hide note context' : 'Add note context';
+  if (open) ctx.focus(); else { ctx.value = ''; search(); }
+};
+
+document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => {
+  vocab = b.dataset.v;
+  document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b));
+  search();
+});
+
+$('#examples').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const [m, c] = EXAMPLES[b.dataset.i];
+  q.value = m;
+  ctx.value = c;
+  document.body.classList.toggle('ctx', Boolean(c));
+  $('#ctxBtn').textContent = c ? 'Hide note context' : 'Add note context';
+  search();
+};
+
+list.onclick = (e) => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const i = Number(row.dataset.i);
+  if (e.target.closest('.copy, .code')) copy(items[i].code);
+  select(i);
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== q && document.activeElement !== ctx) { e.preventDefault(); q.focus(); q.select(); return; }
+  if (document.activeElement === ctx) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
+  else if (e.key === 'Enter' && items.length) { e.preventDefault(); copy(items[sel].code); }
+  else if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; search(); }
+});
+
+$('#batchBtn').onclick = () => $('#batchFile').click();
+$('#batchFile').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  toast(`Mapping ${file.name}…`);
+  const body = new FormData();
+  body.append('file', file);
+  try {
+    const res = await fetch('/api/batch', { method: 'POST', body });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await res.blob());
+    a.download = file.name.replace(/\.csv$/i, '') + '_omega.csv';
+    a.click();
+    toast('Done. Results downloaded.');
+  } catch {
+    toast('Could not map that file.');
+  }
+  e.target.value = '';
+};
 </script>
 </body>
 </html>

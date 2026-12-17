@@ -14,7 +14,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
-from src.data_loaders import load_hackathon_rows
+from src.data_loaders import load_clinical_rows
 from src.ontology import OntologyDB
 from src.preprocess import anchor_context_spans, clean_text, detect_section
 
@@ -56,8 +56,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ont = OntologyDB(db_dir / "snomed.sqlite", "SNOMEDCT_US")
-    tr_raw = load_hackathon_rows(data_dir, "SNOMEDCT_US", "train")
-    dv_raw = load_hackathon_rows(data_dir, "SNOMEDCT_US", "dev")
+    tr_raw = load_clinical_rows(data_dir, "SNOMEDCT_US", "train")
+    dv_raw = load_clinical_rows(data_dir, "SNOMEDCT_US", "dev")
 
     def get_tag(code):
         c = ont.get_concept(code)

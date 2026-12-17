@@ -1,9 +1,9 @@
-"""Build out-of-core SQLite ontologies + verify coverage on Track A hackathon codes."""
+"""Build out-of-core SQLite ontologies + verify coverage on Track A codes."""
 import argparse
 import json
 from pathlib import Path
 
-from src.data_loaders import load_hackathon_rows
+from src.data_loaders import load_clinical_rows
 from src.ontology import OntologyDB, build_icd_sqlite, build_snomed_sqlite
 
 
@@ -21,12 +21,16 @@ def main():
     sn_stats = build_snomed_sqlite(data_dir, db_dir / "snomed.sqlite")
     print("SNOMED SQLite:", sn_stats)
 
+    # Coverage check needs the labelled clinical mentions, which are not public.
+    if not (data_dir / "clinical" / "mentions.csv").exists():
+        return
+
     # Verify RF2 parent & NLM crosswalk coverage on Track A codes
     icd_ont = OntologyDB(db_dir / "icd10cm.sqlite", "ICD10CM")
     sn_ont = OntologyDB(db_dir / "snomed.sqlite", "SNOMEDCT_US")
 
-    icd_rows = load_hackathon_rows(data_dir, "ICD10CM", "all")
-    sn_rows = load_hackathon_rows(data_dir, "SNOMEDCT_US", "all")
+    icd_rows = load_clinical_rows(data_dir, "ICD10CM", "all")
+    sn_rows = load_clinical_rows(data_dir, "SNOMEDCT_US", "all")
 
     icd_cov = sum(bool(icd_ont.get_concept(r["gold"])) for r in icd_rows)
     sn_cov = sum(bool(sn_ont.get_concept(r["gold"])) for r in sn_rows)

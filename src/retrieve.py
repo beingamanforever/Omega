@@ -54,9 +54,9 @@ def encode_texts(
             out = model(**enc)
             if pooling == "mean":
                 mask = enc["attention_mask"].unsqueeze(-1).float()
-                emb = (out.last_hidden_state.float() * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-6)
+                emb = (out[0].float() * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-6)
             else:
-                emb = out.last_hidden_state[:, 0].float()
+                emb = out[0][:, 0].float()
             emb = F.normalize(emb, dim=-1)
         arr[i : i + len(batch)] = emb.cpu().numpy().astype(np.float16)
     if out_memmap is not None:

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from src.data_loaders import load_hackathon_rows
+from src.data_loaders import load_clinical_rows
 from src.evaluate import evaluate_predictions
 from src.ontology import OntologyDB
 from src.preprocess import build_mention_views, build_vocab_words
@@ -61,8 +61,8 @@ def main():
         if k and c not in exact_map[k]:
             exact_map[k].append(c)
 
-    tr_rows = load_hackathon_rows(data_dir, args.system, "train")
-    q_rows = tr_rows if args.part == "train" else load_hackathon_rows(data_dir, args.system, args.part)
+    tr_rows = load_clinical_rows(data_dir, args.system, "train")
+    q_rows = tr_rows if args.part == "train" else load_clinical_rows(data_dir, args.system, args.part)
     tr_codes = {r["gold"] for r in tr_rows}
     tr_counts = collections.Counter(r["gold"] for r in tr_rows)
 

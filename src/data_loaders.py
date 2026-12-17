@@ -38,10 +38,10 @@ def chunk_split(chunk_text: str) -> str:
     return "train" if b < 70 else "dev" if b < 85 else "test"
 
 
-def load_hackathon_rows(data_dir: Path, system: str, part: str = "all") -> list[dict]:
+def load_clinical_rows(data_dir: Path, system: str, part: str = "all") -> list[dict]:
     """Load Track A rows for coding_system in {'ICD10CM', 'SNOMEDCT_US'} and part in {'train', 'dev', 'test', 'all'}."""
     import pandas as pd
-    df = pd.read_csv(data_dir / "hackathon" / "hackathon_train.csv", dtype=str).fillna("")
+    df = pd.read_csv(data_dir / "clinical" / "mentions.csv", dtype=str).fillna("")
     df = df[df["coding_system"] == system]
     out = []
     for idx, r in df.iterrows():

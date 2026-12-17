@@ -7,4 +7,4 @@ source "${SCRIPT_DIR}/env.sh"
 LOG="${1:?Usage: run_gpu.sh <logfile> <cmd...>}"
 shift
 mkdir -p "$(dirname "$LOG")"
-exec flock /tmp/aman_gpu.lock nice -n 10 "$@" > "$LOG" 2>&1
+exec flock /tmp/omega_gpu.lock nice -n 10 "$@" > "$LOG" 2>&1

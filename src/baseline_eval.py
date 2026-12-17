@@ -4,34 +4,34 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from src.data_loaders import load_hackathon_rows, load_official_dict, load_official_queries
+from src.data_loaders import load_clinical_rows, load_official_dict, load_official_queries
 from src.evaluate import evaluate_official_bioel, evaluate_predictions
 from src.retrieve import dense_topk_concepts, encode_texts, load_encoder
 
 
-def run_track_a_baseline(data_dir: Path, cache_dir: Path, model_name: str) -> dict:
+def run_track_a_baseline(data_dir: Path, cache_dir: Path, model_name: str, split: str = "dev", pooling: str = "cls") -> dict:
     import pandas as pd
     tok, model = load_encoder(model_name, "cuda")
     results = {}
     for system in ("ICD10CM", "SNOMEDCT_US"):
         if system == "ICD10CM":
-            df = pd.read_excel(data_dir / "hackathon" / "icd10cm_codes.xlsx", dtype=str).dropna()
+            df = pd.read_excel(data_dir / "clinical" / "icd10cm_codes.xlsx", dtype=str).dropna()
             df = df[~df["Code"].str.contains("-")]
             aliases = [str(x).strip() for x in df["Description"]]
             concepts = [[str(c).replace(".", "").upper()] for c in df["Code"]]
         else:
-            df = pd.read_excel(data_dir / "hackathon" / "SNOMEDCT_US_codes_and_descriptions.xlsx", sheet_name="SNOMED codes", dtype=str).dropna()
+            df = pd.read_excel(data_dir / "clinical" / "SNOMEDCT_US_codes_and_descriptions.xlsx", sheet_name="SNOMED codes", dtype=str).dropna()
             aliases = [str(x).strip() for x in df["description"]]
             concepts = [[str(c).strip()] for c in df["snomed_code"]]
 
-        tr = load_hackathon_rows(data_dir, system, "train")
-        dv = load_hackathon_rows(data_dir, system, "dev")
+        tr = load_clinical_rows(data_dir, system, "train")
+        dv = load_clinical_rows(data_dir, system, split)
         train_codes = {r["gold"] for r in tr}
         train_counts = Counter(r["gold"] for r in tr)
 
-        dict_mm = cache_dir / f"sapbert_zs_{system}.npy"
-        d_vecs = encode_texts(aliases, tok, model, "cuda", max_length=25, out_memmap=dict_mm)
-        q_vecs = encode_texts([r["mention"] for r in dv], tok, model, "cuda", max_length=25)
+        dict_mm = cache_dir / f"zs_{model_name.replace('/', '__')}_{system}.npy"
+        d_vecs = encode_texts(aliases, tok, model, "cuda", max_length=25, pooling=pooling, out_memmap=dict_mm)
+        q_vecs = encode_texts([r["mention"] for r in dv], tok, model, "cuda", max_length=25, pooling=pooling)
         preds, _ = dense_topk_concepts(q_vecs, d_vecs, concepts, top_k=64)
         res = evaluate_predictions(dv, preds, train_codes=train_codes, train_code_counts=train_counts)
         if system == "SNOMEDCT_US":
@@ -40,7 +40,7 @@ def run_track_a_baseline(data_dir: Path, cache_dir: Path, model_name: str) -> di
             res["diag_acc@1"] = diag_res["acc@1"]
             res["diag_n"] = diag_res["n"]
         results[system] = res
-        print(f"[Track A {system} ZS] n={res['n']} acc@1={res['acc@1']*100:.2f}% r@64={res['recall@64']*100:.2f}% unseen={res.get('unseen_acc@1',0)*100:.2f}%")
+        print(f"[Track A {split} {system} ZS {model_name}] n={res['n']} acc@1={res['acc@1']*100:.2f}% r@64={res['recall@64']*100:.2f}% unseen={res.get('unseen_acc@1',0)*100:.2f}%")
     return results
 
 
@@ -85,11 +85,15 @@ def main():
     ap.add_argument("--cache-dir", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="cambridgeltl/SapBERT-from-PubMedBERT-fulltext")
+    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--pooling", default="cls", choices=["cls", "mean"])
+    ap.add_argument("--track-a-only", action="store_true")
     args = ap.parse_args()
     out = {
-        "track_a": run_track_a_baseline(Path(args.data_dir), Path(args.cache_dir), args.model),
-        "track_b": run_track_b_baseline(Path(args.data_dir), args.model),
+        "track_a": run_track_a_baseline(Path(args.data_dir), Path(args.cache_dir), args.model, args.split, args.pooling),
     }
+    if not args.track_a_only:
+        out["track_b"] = run_track_b_baseline(Path(args.data_dir), args.model)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, indent=2))
     print("Saved baseline N0 ->", args.out)

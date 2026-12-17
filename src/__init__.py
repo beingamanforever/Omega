@@ -1,1 +1,1 @@
-"""Package marker for TermMap-Omega."""
+"""Package marker for Omega."""

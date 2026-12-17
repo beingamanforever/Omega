@@ -1,4 +1,4 @@
-"""Unit tests for TermMap-Omega preprocessing, splits, ontology, and evaluation."""
+"""Unit tests for Omega preprocessing, splits, ontology, and evaluation."""
 import sqlite3
 import sys
 import tempfile

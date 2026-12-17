@@ -68,7 +68,7 @@ def build_icd_sqlite(data_dir: Path, db_path: Path) -> dict:
     """Compile supplied icd10cm_codes.xlsx + CDC FY2027 Tabular & Index XML into SQLite (<100 MB RAM)."""
     import pandas as pd
 
-    hack_xlsx = data_dir / "hackathon" / "icd10cm_codes.xlsx"
+    code_xlsx = data_dir / "clinical" / "icd10cm_codes.xlsx"
     tabular_xml = data_dir / "icd10cm/table_and_index/icd10cm-table-and-index-2027/icd10cm-tabular_-2027.xml"
     index_dir = data_dir / "icd10cm/table_and_index/icd10cm-table-and-index-2027"
     index_xml = index_dir / "icd10cm-index-2027.xml"
@@ -91,7 +91,7 @@ def build_icd_sqlite(data_dir: Path, db_path: Path) -> dict:
                 if c and ld:
                     order_long[c] = ld
 
-    df = pd.read_excel(hack_xlsx, dtype=str).dropna()
+    df = pd.read_excel(code_xlsx, dtype=str).dropna()
     df = df[~df["Code"].str.contains("-")]
     supplied = {}
     for c, d in zip(df["Code"], df["Description"]):
@@ -298,7 +298,7 @@ def build_snomed_sqlite(data_dir: Path, db_path: Path, include_extra_syns: bool 
     """Compile supplied SNOMEDCT_US xlsx + RF2 IS-A DAG + NLM SNOMED->ICD-10-CM Extended Map into SQLite."""
     import pandas as pd
 
-    sn_xlsx = data_dir / "hackathon" / "SNOMEDCT_US_codes_and_descriptions.xlsx"
+    sn_xlsx = data_dir / "clinical" / "SNOMEDCT_US_codes_and_descriptions.xlsx"
     df = pd.read_excel(sn_xlsx, sheet_name="SNOMED codes", dtype=str).dropna()
 
     concepts = {}

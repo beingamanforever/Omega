@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
-from src.data_loaders import load_askapatient_queries, load_cdc_icd_dict_and_splits, load_hackathon_rows, load_official_queries, parse_code_set
+from src.data_loaders import load_askapatient_queries, load_cdc_icd_dict_and_splits, load_clinical_rows, load_official_queries, parse_code_set
 from src.evaluate import evaluate_predictions
 from src.ontology import OntologyDB
 from src.preprocess import build_mention_views, build_vocab_words
@@ -145,8 +145,8 @@ def main():
 
     d_vec_gpu = torch.from_numpy(np.asarray(d_vecs_np)).cuda()  # FP16 (~30MB ICD, ~1.5GB SNOMED)
 
-    tr = load_hackathon_rows(data_dir, args.system, "train")
-    dv = load_hackathon_rows(data_dir, args.system, "dev")
+    tr = load_clinical_rows(data_dir, args.system, "train")
+    dv = load_clinical_rows(data_dir, args.system, "dev")
     tr_codes = {r["gold"] for r in tr}
     tr_counts = Counter(r["gold"] for r in tr)
 

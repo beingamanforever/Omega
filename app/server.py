@@ -1,4 +1,4 @@
-"""BioSyn-style Clinical Term Mapping FastAPI Backend + Deterministic Batch CLI Engine."""
+"""Omega web app and JSON API."""
 import collections
 import csv
 import io
@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from src.data_loaders import dotted_icd, load_hackathon_rows
+from src.data_loaders import dotted_icd, load_clinical_rows
 from src.fuse_decide import build_feature_matrix, predict_stacker
 from src.ontology import OntologyDB
 from src.postprocess import assemble_coder_list, saps_set_size, scores_to_probs
@@ -25,12 +25,12 @@ from src.train_tag_classifier import TagClassifier, format_tag_input
 
 ROOT = Path(__file__).resolve().parents[1]
 NVME = Path(os.environ.get("NVME", str(ROOT)))
-DATA_DIR = Path(os.environ.get("TERMMAP_DATA", str(NVME / "data")))
-DB_DIR = Path(os.environ.get("TERMMAP_DB", str(NVME / "db")))
-CACHE_DIR = Path(os.environ.get("TERMMAP_CACHE", str(NVME / "cache")))
-MODELS_DIR = Path(os.environ.get("TERMMAP_MODELS", str(NVME / "models")))
+DATA_DIR = Path(os.environ.get("OMEGA_DATA", str(NVME / "data")))
+DB_DIR = Path(os.environ.get("OMEGA_DB", str(NVME / "db")))
+CACHE_DIR = Path(os.environ.get("OMEGA_CACHE", str(NVME / "cache")))
+MODELS_DIR = Path(os.environ.get("OMEGA_MODELS", str(NVME / "models")))
 
-app = FastAPI(title="TermMap-Omega Clinical Term Mapping Engine", version="1.0.0")
+app = FastAPI(title="Omega", version="1.0.0")
 app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
 
 _ENGINE = {}
@@ -141,8 +141,8 @@ def get_system_engine(system: str):
         stacker_bundle = pickle.load(open(st_path, "rb"))
 
     train_mem = collections.defaultdict(collections.Counter)
-    if (DATA_DIR / "hackathon" / "hackathon_train.csv").exists():
-        for r in load_hackathon_rows(DATA_DIR, system, "train"):
+    if (DATA_DIR / "clinical" / "mentions.csv").exists():
+        for r in load_clinical_rows(DATA_DIR, system, "train"):
             train_mem[norm_key(r["mention"])][r["gold"]] += 1
 
     _ENGINE[system] = {
@@ -388,7 +388,7 @@ def map_single(mention: str, context: str, system: str, top_k: int = 10, mode: s
 
 @app.on_event("startup")
 def _warmup_on_startup():
-    if os.environ.get("TERMMAP_PRELOAD", "1") == "1":
+    if os.environ.get("OMEGA_PRELOAD", "1") == "1":
         for sys_name in ("ICD10CM", "SNOMEDCT_US"):
             try:
                 get_system_engine(sys_name)

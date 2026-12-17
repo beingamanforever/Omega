@@ -18,7 +18,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.data_loaders import load_hackathon_rows, parse_code_set
+from src.data_loaders import load_clinical_rows, parse_code_set
 from src.evaluate import error_autopsy, evaluate_predictions
 from src.ontology import OntologyDB
 from src.postprocess import assemble_coder_list, extract_post_features, fit_saps_conformal, saps_set_size, scores_to_probs
@@ -264,8 +264,8 @@ def predict_stacker(
 
 def build_cooc_map(data_dir: Path) -> dict[tuple[str, str], float]:
     """Learn empirical ICD10CM <-> SNOMEDCT_US chunk co-occurrence strictly from TRAIN rows."""
-    icd_tr = load_hackathon_rows(data_dir, "ICD10CM", "train")
-    sn_tr = load_hackathon_rows(data_dir, "SNOMEDCT_US", "train")
+    icd_tr = load_clinical_rows(data_dir, "ICD10CM", "train")
+    sn_tr = load_clinical_rows(data_dir, "SNOMEDCT_US", "train")
     by_cl_icd = collections.defaultdict(list)
     by_cl_sn = collections.defaultdict(list)
     for r in icd_tr:
@@ -419,7 +419,7 @@ def main():
     ont = OntologyDB(db_dir / ("icd10cm.sqlite" if args.system == "ICD10CM" else "snomed.sqlite"), args.system)
     sn_ont = OntologyDB(db_dir / "snomed.sqlite", "SNOMEDCT_US") if (db_dir / "snomed.sqlite").exists() else None
 
-    tr_rows = load_hackathon_rows(data_dir, args.system, "train")
+    tr_rows = load_clinical_rows(data_dir, args.system, "train")
     tr_codes = {r["gold"] for r in tr_rows}
     tr_counts = collections.Counter(r["gold"] for r in tr_rows)
     train_mem = collections.defaultdict(collections.Counter)

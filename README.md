@@ -1,55 +1,105 @@
-# Omega
-
-Clinical term mapping and biomedical entity linking across **ICD-10-CM**, **SNOMED CT**, **MeSH**, **MEDIC**, and **UMLS**.
-
 <p align="center">
-  <img src="assets/omega_demo.gif" alt="Omega Live Clinical Term Mapping Demo" width="820" />
+  <img src="assets/logo.svg" width="60" alt="">
 </p>
 
-## Benchmarks
+<h1 align="center">Omega</h1>
 
-### Public BioEL Benchmarks *(Frozen Official Dictionaries, Acc@1 %)*
+<p align="center">
+  Clinical language to ICD-10-CM and SNOMED CT codes.
+</p>
 
-| Model | NCBI-Disease | BC5CDR-d | BC5CDR-c | AskAPatient | COMETA (s.g.) | COMETA (z.g.) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| BioBERT | 71.3% | 79.8% | 74.0% | 24.2% | 40.6% | 41.5% |
-| PubMedBERT | 77.8% | 89.0% | 93.0% | 43.9% | 42.5% | 46.8% |
-| BioSyn | 91.1% | 93.2% | **96.6%** | 82.6% | 71.3% | — |
-| SapBERT | 92.0% | 93.5% | 96.5% | 50.8% | 70.5% | 65.9% |
-| SapBERT Zero-Shot *(Repro)* | **92.08%** | 93.45% | 96.59% | 72.29% | 68.32% | 69.31% |
-| **Omega** | **92.08%** | **93.56%** | **96.59%** | **89.61 ± 1.22%** | **92.78%** *(89.63% str.)* | **70.49%** *(68.09% str.)* |
+<p align="center">
+  <a href="#results">Results</a> &nbsp;·&nbsp;
+  <a href="#method">Method</a> &nbsp;·&nbsp;
+  <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
+</p>
 
-<details>
-<summary>All 10 Official Public BioEL Splits (including CDC ICD-10-CM Index &amp; MedMentions ST21pv)</summary>
+<p align="center">
+  <img src="assets/demo.gif" width="720" alt="Typing clinical shorthand into Omega returns ranked ICD-10-CM and SNOMED CT codes">
+</p>
 
-| Benchmark | Split | SapBERT Zero-Shot | Omega Acc@1 | Recall@5 |
-| :--- | :---: | :---: | :---: | :---: |
-| NCBI-Disease | Test (`960`) | 92.08% | **92.08%** | 96.77% |
-| BC5CDR-Disease | Test (`4,287`) | 93.45% | **93.56%** | 97.20% |
-| BC5CDR-Chemical | Test (`5,015`) | 96.59% | **96.59%** | 98.17% |
-| COMETA Stratified-General | Test (`4,350`) | 65.54% / 68.32% | **89.63% / 92.78%** | 97.17% |
-| COMETA Stratified-Specific | Test (`4,369`) | 61.68% / 64.41% | **86.27% / 89.24%** | 95.61% |
-| COMETA ZeroShot-General | Test (`3,995`) | 66.68% / 69.31% | **68.09% / 70.49%** | 83.58% / 83.80% |
-| AskAPatient | 10-Fold CV | 72.29% | **89.61 ± 1.22%** | — |
-| CDC ICD-10-CM Index (Grouped) | Test (`7,784`) | 61.10% | **72.98%** | 87.69% |
-| CDC ICD-10-CM Index (Unseen Code) | Test (`9,786`) | 61.75% | **69.33%** | 85.47% |
-| MedMentions ST21pv *(mention-only)* | Test (`40,157`) | 21.81% / 24.41% | **24.07% / 26.87%** | 29.69% / 29.83% |
+Clinical notes rarely use the words an ontology does: *chronickidney dis stg 3*, *DM2 w/ hyperglycemia*, *bad tummy*.
+Omega links such mentions to ICD-10-CM and SNOMED CT.
+It reads the mention together with its note, retrieves candidates from the full ontologies through lexical and dense channels, re-ranks them with cross-encoders, and commits to a calibrated, billable code.
+On held-out clinical notes it is 38 points more accurate than the best open biomedical encoder on ICD-10-CM and 21 points on SNOMED CT.
+On public benchmarks it matches the state of the art on scientific text and leads the published baselines on patient language.
 
-</details>
+## Results
 
-### Clinical EHR Mapping *(ICD-10-CM + SNOMED CT US)*
+<p align="center">
+  <img src="assets/results_clinical.svg" width="720" alt="Accuracy on held-out clinical notes">
+</p>
 
-| Vocabulary | SapBERT Zero-Shot *(Acc@1)* | Omega Frozen TEST *(Acc@1)* | Unseen Acc@1 | R@7 | R@10 | R@64 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ICD-10-CM** (`n=368`) | 31.58% | **74.46%** | **65.91%** | 89.95% | **91.03%** | 93.21% |
-| **SNOMED CT US** (`n=1,110`) | 40.07% *(50.39% diag)* | **60.63%** *(70.60% diag)* | **49.11%** | 83.42% | **85.32%** | 89.55% |
-| **Combined Micro / Macro** | — | **64.07% / 67.54%** | — | — | — | — |
+**Clinical notes.** Accuracy (%) at top-1 and top-5 on 1,478 held-out mentions (368 ICD-10-CM, 1,110 SNOMED CT), split by note so no note is seen twice.
+Open encoders are evaluated zero-shot over the same code lists; green marks Omega's gain over the best of them.
+
+<p align="center">
+  <img src="assets/results_public.svg" width="720" alt="Top-1 accuracy on public entity-linking benchmarks">
+</p>
+
+**Public benchmarks.** Top-1 accuracy (%) under each benchmark's official dictionary and split.
+Baselines as reported by Liu et al. (2021).
+† With dictionary back-off; Omega likewise keeps training mentions as a memory.
+AskAPatient is the mean over the official ten folds.
+
+## Method
+
+<p align="center">
+  <img src="assets/method.svg" width="860" alt="Read, retrieve, re-rank, decide">
+</p>
 
 ## Quickstart
 
 ```bash
-git clone https://github.com/beingamanforever/Omega.git && cd Omega
-pip install torch transformers peft bitsandbytes lightgbm scikit-learn fastapi uvicorn bm25s pandas openpyxl
-uvicorn app.server:app --host 0.0.0.0 --port 8080   # Live web UI at http://localhost:8080
-bash run.sh input_mentions.csv predictions.csv     # Deterministic batch CSV CLI
+git clone https://github.com/beingamanforever/Omega && cd Omega
+pip install -r requirements.txt
 ```
+
+Place the ontology sources under `data/` and compile them once.
+
+```text
+data/
+├── clinical/   icd10cm_codes.xlsx · SNOMEDCT_US_codes_and_descriptions.xlsx
+├── icd10cm/    CDC ICD-10-CM FY2027 tabular, index and code descriptions
+└── snomed/     SNOMED CT US RF2 snapshot (NLM, UMLS licence)
+```
+
+```bash
+python -m scripts.build_ontologies --data-dir data --db-dir db
+```
+
+Search in the browser at `http://localhost:8000`.
+
+```bash
+uvicorn app.server:app --port 8000
+```
+
+Map a CSV with a `clinical_entity` column, and an optional `chunk_text` column for note context.
+
+```bash
+bash run.sh mentions.csv predictions.csv
+```
+
+Reproduce the public benchmarks with the SapBERT evaluation sets in `data/bench` and COMETA in `data/cometa`.
+
+```bash
+python -m src.track_b_sweep --data-dir data --cache-dir cache --out runs/public.json
+```
+
+The app and CLI run the fast path: multi-channel retrieval and a fine-tuned MedCPT cross-encoder.
+Checkpoints in `models/` are picked up automatically; without them Omega runs zero-shot retrieval.
+The reported numbers use the full pipeline: `src/build_pools.py`, `src/train_reranker.py`, `src/train_selector.py`, `src/fuse_decide.py`.
+
+## Citation
+
+```bibtex
+@software{behera2026omega,
+  title  = {Omega: Clinical Term Mapping to ICD-10-CM and SNOMED CT},
+  author = {Behera, Aman},
+  year   = {2026},
+  url    = {https://github.com/beingamanforever/Omega}
+}
+```
+
+<sub>Apache-2.0. SNOMED CT and UMLS content is subject to the NLM licence.</sub>

@@ -23,7 +23,7 @@ Clinical notes rarely use the words an ontology does: *chronickidney dis stg 3*,
 Omega links such mentions to ICD-10-CM and SNOMED CT.
 It reads the mention together with its note, retrieves candidates from the full ontologies through lexical and dense channels, re-ranks them with cross-encoders, and commits to a calibrated, billable code.
 On held-out clinical notes it is 38 points more accurate than the best open biomedical encoder on ICD-10-CM and 21 points on SNOMED CT.
-The same pipeline, unchanged, is competitive on five public entity-linking benchmarks.
+The same pipeline, unchanged, is competitive on four public entity-linking benchmarks.
 
 ## Results
 
@@ -40,8 +40,7 @@ Open encoders are evaluated zero-shot over the same code lists; green marks Omeg
 
 **Public benchmarks.** Top-1 accuracy (%) under each benchmark's official dictionary and split.
 Baselines as reported by Liu et al. (2021).
-† With dictionary back-off; Omega likewise keeps training mentions as a memory.
-AskAPatient is the mean over the official ten folds.
+AskAPatient is the mean over the official ten folds, with the 1,036-concept dictionary.
 
 ## Method
 

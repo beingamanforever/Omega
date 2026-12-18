@@ -548,7 +548,8 @@ def main():
             dv_q = load_official_queries(sp_dir / "dev.csv")
             te_q = load_official_queries(sp_dir / "test.csv")
             q_dir = tune_query_encoder_official(tr_q, dv_q, aliases, concepts, "cambridgeltl/SapBERT-from-PubMedBERT-fulltext", cache_dir / f"tb_q_cometa_{sp}", d_vecs_np=co_bundle["d_sap"], epochs=4)
-            results[f"cometa-{sp}"] = eval_suite(f"cometa-{sp}", co_bundle, tr_q, dv_q, te_q, tr_q + dv_q, str(q_dir), allow_knn=("zeroshot" not in sp))
+            # Train-only memory: COMETA dev covers nearly every test mention, so a dev memory turns test into lookup.
+            results[f"cometa-{sp}"] = eval_suite(f"cometa-{sp}", co_bundle, tr_q, dv_q, te_q, tr_q, str(q_dir), allow_knn=("zeroshot" not in sp))
 
     # 3. AskAPatient 10-fold CV
     ap_dir = data_dir / "bench" / "askapatient"
@@ -561,7 +562,7 @@ def main():
             dv_q = load_askapatient_queries(ap_dir / f"AskAPatient.fold-{f_idx}.validation.txt")
             te_q = load_askapatient_queries(ap_dir / f"AskAPatient.fold-{f_idx}.test.txt")
             q_dir = tune_query_encoder_official(tr_q, dv_q, aliases, concepts, "cambridgeltl/SapBERT-from-PubMedBERT-fulltext", cache_dir / f"tb_q_ap_f{f_idx}", d_vecs_np=ap_bundle["d_sap"], epochs=3)
-            ev = eval_suite(f"askapatient-f{f_idx}", ap_bundle, tr_q, dv_q, te_q, tr_q + dv_q, str(q_dir))
+            ev = eval_suite(f"askapatient-f{f_idx}", ap_bundle, tr_q, dv_q, te_q, tr_q, str(q_dir))  # train-only memory, as published
             fold_om.append(ev["strict_acc1"])
             fold_n0.append(ev["n0_zs"]["strict_acc1"])
         results["askapatient-10fold"] = {

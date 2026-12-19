@@ -23,7 +23,7 @@ Clinical notes rarely use the words an ontology does: *chronickidney dis stg 3*,
 Omega links such mentions to ICD-10-CM and SNOMED CT.
 It reads the mention together with its note, retrieves candidates from the full ontologies through lexical and dense channels, re-ranks them with cross-encoders, and commits to a calibrated, billable code.
 On held-out clinical notes it is 38 points more accurate than the best open biomedical encoder on ICD-10-CM and 21 points on SNOMED CT.
-The same pipeline, unchanged, is competitive on four public entity-linking benchmarks.
+The same pipeline generalizes to public biomedical entity-linking benchmarks, leading both NCBI-disease and COMETA.
 
 ## Results
 
@@ -41,6 +41,14 @@ Open encoders are evaluated zero-shot over the same code lists; green marks Omeg
 **Public benchmarks.** Top-1 accuracy (%) under each benchmark's official dictionary and split.
 Baselines as reported by Liu et al. (2021).
 AskAPatient is the mean over the official ten folds, with the 1,036-concept dictionary.
+
+<p align="center">
+  <img src="assets/results_frontier.svg" width="720" alt="Top-1 accuracy under the ANGEL/PILOT contextual protocol">
+</p>
+
+**Contextual public benchmarks (ANGEL/PILOT protocol).** Official name-level top-1 accuracy (%) with sentence/abstract context and strict train-only memory on COMETA (strict ID top-1: NCBI 90.42 / 92.92; COMETA 89.26 / 91.66).
+\* Uses an LLM at inference; `Omega + Gemini 4 Carbon` invokes the LLM fallback only on low-confidence mentions (< 0.5 calibrated probability: 11.5% on NCBI, 6.4% on COMETA).
+BC5CDR, MedMentions, and AskAPatient evaluations under this protocol are in progress.
 
 ## Method
 

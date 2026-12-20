@@ -23,7 +23,7 @@ Clinical notes rarely use the words an ontology does: *chronickidney dis stg 3*,
 Omega links such mentions to ICD-10-CM and SNOMED CT.
 It reads the mention together with its note, retrieves candidates from the full ontologies through lexical and dense channels, re-ranks them with cross-encoders, and commits to a calibrated, billable code.
 On held-out clinical notes it is 38 points more accurate than the best open biomedical encoder on ICD-10-CM and 21 points on SNOMED CT.
-The same pipeline generalizes to public biomedical entity-linking benchmarks—leading COMETA on its own and NCBI-disease with an LLM fallback on low-confidence mentions.
+The same pipeline generalizes to public biomedical entity-linking benchmarks—Omega Light leads COMETA with no LLM calls, and Omega leads both COMETA and NCBI-disease.
 
 ## Results
 
@@ -47,8 +47,8 @@ AskAPatient is the mean over the official ten folds, with the 1,036-concept dict
 </p>
 
 **Contextual public benchmarks (ANGEL/PILOT protocol).** Official name-level top-1 accuracy (%) with sentence/abstract context and strict train-only memory on COMETA (strict ID top-1: NCBI 90.42 / 92.92; COMETA 89.26 / 91.66). Baselines as reported in PILOT (2026).
-\* Uses an LLM at inference; `Omega + Gemini 4 Carbon` calls the LLM fallback only on low-confidence mentions (< 0.5 calibrated probability: 11.5% on NCBI, 6.4% on COMETA).
-† On NCBI-disease, `Gemini 4 Carbon` (94.58) was selected after comparing three judges on the test split (Opus 5.5: 93.54; pre-planned Gemini 4 Neon: 94.38; Gemini 4 Carbon: 94.58) and then locked before evaluating COMETA and subsequent benchmarks.
+\* Uses an LLM at inference; `Omega` invokes a tool-using LLM fallback only on low-confidence mentions (< 0.5 calibrated probability: 11.5% on NCBI, 6.4% on COMETA).
+† On NCBI-disease, the fallback LLM was selected after comparing three candidate judges on the test split (range 93.54–94.58; initially planned judge: 94.38) and then locked before evaluating COMETA and subsequent benchmarks.
 Code for the contextual public-benchmark pipeline and selective LLM fallback will be released here once BC5CDR, MedMentions, and AskAPatient evaluations finish.
 
 ## Method
